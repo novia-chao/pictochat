@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>PictoChat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ds" id="ds">
+      <!-- ===== TOP HALF (lid) ===== -->
+      <div class="ds-lid">
+        <div class="lid-face">
+          <div class="screen-bezel top-bezel">
+            <div class="power-led" title="power"></div>
+            <div class="screen top-screen">
+              <div class="pc-top">
+                <header class="pc-top-bar">
+                  <span class="pc-room">PictoChat <b>Room&nbsp;A</b></span>
+                  <span class="pc-presence" id="presence">● 1</span>
+                </header>
+                <div class="pc-log" id="log">
+                  <!-- messages injected here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== HINGE ===== -->
+      <div class="ds-hinge">
+        <span class="knuckle left"></span>
+        <span class="hinge-bar"></span>
+        <span class="knuckle right"></span>
+      </div>
+
+      <!-- ===== BOTTOM HALF (base) ===== -->
+      <div class="ds-base">
+        <!-- left controls: d-pad -->
+        <div class="controls left">
+          <div class="dpad" aria-hidden="true">
+            <span class="d up"></span><span class="d down"></span>
+            <span class="d left"></span><span class="d right"></span>
+            <span class="d center"></span>
+          </div>
+        </div>
+
+        <!-- center: touch screen -->
+        <div class="screen-bezel bottom-bezel">
+          <div class="screen bottom-screen">
+            <div class="pc-bottom">
+              <!-- compose / drawing area -->
+              <canvas id="pad" class="pc-pad" width="252" height="120"></canvas>
+
+              <!-- toolbar -->
+              <div class="pc-tools">
+                <input
+                  id="name"
+                  class="pc-name"
+                  maxlength="10"
+                  placeholder="name"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <div class="pc-pens" role="group" aria-label="pen size">
+                  <button class="tool pen" data-size="2" title="fine pen"><i></i></button>
+                  <button class="tool pen is-active" data-size="4" title="pen"><i></i></button>
+                  <button class="tool pen" data-size="8" title="bold pen"><i></i></button>
+                </div>
+                <button id="eraser" class="tool" title="eraser">⌫</button>
+                <button id="clear" class="tool" title="clear">✕</button>
+                <button id="send" class="pc-send" title="send (Enter)">SEND ▸</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- right controls: A/B/X/Y -->
+        <div class="controls right">
+          <div class="abxy" aria-hidden="true">
+            <span class="btn x">X</span>
+            <span class="btn y">Y</span>
+            <span class="btn a">A</span>
+            <span class="btn b">B</span>
+          </div>
+        </div>
+
+        <!-- bottom row: speakers, mic, start/select -->
+        <div class="base-bottom">
+          <div class="speaker left" aria-hidden="true"></div>
+          <div class="startselect" aria-hidden="true">
+            <span class="pill">SELECT</span><span class="pill">START</span>
+          </div>
+          <div class="mic" aria-hidden="true"></div>
+          <div class="speaker right" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">
+      Draw on the bottom screen, then hit <b>SEND</b>. Open this page in another
+      tab to chat live. ✎
+    </p>
+
+    <script src="app.js"></script>
+  </body>
+</html>
